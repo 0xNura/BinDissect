@@ -1,0 +1,99 @@
+[
+  {
+    "id": "PACK-UPX-001",
+    "name": "UPX Packed Binary",
+    "category": "Packer",
+    "severity": "Medium",
+    "description": "Detects UPX packer marker bytes in section headers or stub.",
+    "hexPattern": "55 50 58 21",
+    "strings": ["UPX0", "UPX1"]
+  },
+  {
+    "id": "PACK-ASPACK-001",
+    "name": "ASPack Section Signature",
+    "category": "Packer",
+    "severity": "Medium",
+    "description": "Detects ASPack packer section markers.",
+    "strings": [".aspack", ".adata"]
+  },
+  {
+    "id": "PACK-VMP-001",
+    "name": "VMProtect Section Marker",
+    "category": "Protector",
+    "severity": "Medium",
+    "description": "Detects VMProtect protected section names.",
+    "strings": [".vmp0", ".vmp1"]
+  },
+  {
+    "id": "PACK-THEMIDA-001",
+    "name": "Themida / WinLicense Marker",
+    "category": "Protector",
+    "severity": "Medium",
+    "description": "Detects Themida or WinLicense section markers.",
+    "strings": [".themida", "Themida"]
+  },
+  {
+    "id": "EXEC-PS-ENC-001",
+    "name": "Encoded PowerShell Invocation",
+    "category": "Execution",
+    "severity": "High",
+    "description": "Detects PowerShell execution flags commonly used with encoded or hidden payloads.",
+    "strings": ["-EncodedCommand", "-enc ", "-WindowStyle Hidden", "Invoke-Expression"]
+  },
+  {
+    "id": "EXEC-PS-IEX-002",
+    "name": "PowerShell Download Cradle Pattern",
+    "category": "Execution",
+    "severity": "High",
+    "description": "Detects common .NET WebClient or Net.WebRequest download cradle strings.",
+    "strings": ["Net.WebClient", "DownloadString(", "DownloadFile("]
+  },
+  {
+    "id": "DROP-MZ-EMBED-001",
+    "name": "Embedded PE Stub Pattern",
+    "category": "Dropper",
+    "severity": "High",
+    "description": "Detects DOS stub message frequently present in embedded or unencrypted PE payloads.",
+    "hexPattern": "4D 5A 90 00 03 00 00 00 04 00 00 00 FF FF"
+  },
+  {
+    "id": "SHELL-SYSCALL-001",
+    "name": "Direct Syscall Stub Sequence (x64)",
+    "category": "Evasion",
+    "severity": "High",
+    "description": "Matches x64 mov r10, rcx; mov eax, <ssn>; syscall; ret pattern with wildcarded SSN.",
+    "hexPattern": "4C 8B D1 B8 ?? ?? 00 00 0F 05 C3"
+  },
+  {
+    "id": "INJ-PEB-WALK-001",
+    "name": "x64 PEB Access via GS Segment",
+    "category": "Shellcode",
+    "severity": "Medium",
+    "description": "Detects gs:[60h] PEB access instruction sequence often used in shellcode API resolution.",
+    "hexPattern": "65 48 8B ?? 60 00 00 00"
+  },
+  {
+    "id": "PERSIST-RUNKEY-001",
+    "name": "Windows Run Key Persistence String",
+    "category": "Persistence",
+    "severity": "Medium",
+    "description": "Detects references to standard Windows Run registry persistence paths.",
+    "strings": ["Software\\Microsoft\\Windows\\CurrentVersion\\Run"]
+  },
+  {
+    "id": "DEF-AMSI-PATCH-001",
+    "name": "AMSI Bypass Reference",
+    "category": "Defense Evasion",
+    "severity": "High",
+    "description": "Detects references to AmsiScanBuffer commonly targeted for in-memory AMSI patching.",
+    "strings": ["AmsiScanBuffer", "amsi.dll"]
+  },
+  {
+    "id": "CRED-LSASS-001",
+    "name": "LSASS Process Targeting",
+    "category": "Credential Access",
+    "severity": "High",
+    "description": "Detects references to lsass.exe or SeDebugPrivilege used in credential dumping.",
+    "strings": ["lsass.exe", "SeDebugPrivilege"]
+  }
+]

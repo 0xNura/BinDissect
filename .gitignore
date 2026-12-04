@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+tests/samples/
+*.json.out
+*.csv.out

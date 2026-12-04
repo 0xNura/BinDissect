@@ -31,6 +31,10 @@ public sealed class SignatureRule
 
     [JsonPropertyName("matchAll")]
     public bool MatchAll { get; set; }
+
+    [JsonPropertyName("minOffset")]
+    public int MinOffset { get; set; }
+
 }
 
 public sealed class SignatureScanner
@@ -95,7 +99,7 @@ public sealed class SignatureScanner
             bool hexMatched = false;
             if (hasHex && TryParseHexPattern(rule.HexPattern!, out short[]? pattern) && pattern is not null)
             {
-                int idx = IndexOfWildcardPattern(data, pattern);
+                int idx = IndexOfWildcardPattern(data, pattern, rule.MinOffset);
                 if (idx >= 0)
                 {
                     hexMatched = true;
@@ -236,15 +240,15 @@ public sealed class SignatureScanner
         return true;
     }
 
-    private static int IndexOfWildcardPattern(ReadOnlySpan<byte> data, short[] pattern)
+    private static int IndexOfWildcardPattern(ReadOnlySpan<byte> data, short[] pattern, int startOffset = 0)
     {
-        if (pattern.Length == 0 || data.Length < pattern.Length)
+        int start = Math.Max(0, startOffset);
+        if (pattern.Length == 0 || data.Length - start < pattern.Length)
         {
             return -1;
         }
-
         int limit = data.Length - pattern.Length;
-        for (int i = 0; i <= limit; i++)
+        for (int i = start; i <= limit; i++)
         {
             bool match = true;
             for (int j = 0; j < pattern.Length; j++)
@@ -256,7 +260,6 @@ public sealed class SignatureScanner
                     break;
                 }
             }
-
             if (match)
             {
                 return i;

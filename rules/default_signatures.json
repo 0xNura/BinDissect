@@ -53,8 +53,9 @@
     "name": "Embedded PE Stub Pattern",
     "category": "Dropper",
     "severity": "High",
-    "description": "Detects DOS stub message frequently present in embedded or unencrypted PE payloads.",
-    "hexPattern": "4D 5A 90 00 03 00 00 00 04 00 00 00 FF FF"
+    "description": "Detects DOS stub header embedded inside a binary (ignoring offset 0x0).",
+    "hexPattern": "4D 5A 90 00 03 00 00 00 04 00 00 00 FF FF",
+    "minOffset": 64
   },
   {
     "id": "SHELL-SYSCALL-001",

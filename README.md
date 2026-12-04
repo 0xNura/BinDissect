@@ -62,7 +62,7 @@ export VT_API_KEY="your_virustotal_api_key"
 ## Usage
 
 ### Option A: Pre-compiled Windows Binary (Release)
-1. Download `BinDissect-win-x64.zip` from the [Releases](https://github.com) page and extract it (keep the `rules/` folder next to `bindissect.exe`).
+1. Download `BinDissect-win-x64.zip` from the [Releases](https://github.com/0xNura/BinDissect/releases/tag/V.1.0.0) page and extract it (keep the `rules/` folder next to `bindissect.exe`).
 2. Double-click **`Start_CLI.bat`** to open a terminal in the extracted folder.
 3. Run `bindissect.exe`:
 

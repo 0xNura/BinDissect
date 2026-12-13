@@ -110,7 +110,7 @@ powershell -ExecutionPolicy Bypass -File .\tests\generate_samples.ps1
 
 ## Disclaimer
 
-For educational, defensive, and authorized forensic analysis only. Always inspect untrusted binaries inside an isolated sandbox environment.
+For educational, defensive and authorized forensic analysis only. Always inspect untrusted binaries inside an isolated sandbox environment.
 
 ## License
 
